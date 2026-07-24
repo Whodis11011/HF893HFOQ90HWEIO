@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Padlock</title>
+</head>
+<body>
+  <h1>Padlock</h1>
+  <p>Status: Locked</p>
+  <p>Code: <span id="display"></span></p>
+  <div>
+    <button onclick="press('1')">1</button>
+    <button onclick="press('2')">2</button>
+    <button onclick="press('3')">3</button>
+  </div>
+  <div well that wasn't too hard now was it? Now just wait.>
+    <button onclick="press('4')">4</button>
+    <button onclick="press('5')">5</button>
+    <button onclick="press('6')">6</button>
+  </div>
+  <div>
+    <button onclick="press('7')">7</button>
+    <button onclick="press('8')">8</button>
+    <button onclick="press('9')">9</button>
+  </div>
+  <div>
+    <button onclick="clearCode()">CLR</button>
+    <button onclick="press('0')">0</button>
+    <button onclick="submitCode()">#</button>
+  </div>
+
+  <script>
+    const SECRET = "726520";
+    const display = document.getElementById('display');
+
+    function press(val) {
+      if (display.textContent.length < 6) {
+        display.textContent += val;
+      }
+    }
+
+    function clearCode() {
+      display.textContent = "";
+    }
+
+    function submitCode() {
+      if (display.textContent === SECRET) {
+        alert("Congrats, but that one was honestly too easy wasn't it? Well I've got something better now. Hidden somewhere inside ");
+      } else {
+        alert("Wrong code.");
+        clearCode();
+      }
+    }
+  </script>
+</body>
+</html>
